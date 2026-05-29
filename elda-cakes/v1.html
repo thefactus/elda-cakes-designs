@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Elda Cakes — Cardápio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          cream: '#f6efe6',
+          shell: '#fffdf9',
+          cocoa: '#42342b',
+          tiffany: '#a6ddd3',
+          teal: '#2f8e80',
+          gold: '#c2974a',
+          rose: '#e07a93',
+          sage: '#9bae8b',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html, body { background: #f6efe6; }
+  body { -webkit-font-smoothing: antialiased; color: #42342b; }
+
+  .ambient::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(58% 38% at 14% 5%, rgba(166,221,211,.30), transparent 60%),
+      radial-gradient(54% 36% at 90% 8%, rgba(194,151,74,.16), transparent 60%),
+      radial-gradient(78% 50% at 50% 113%, rgba(224,122,147,.14), transparent 60%);
+  }
+
+  .logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(66,52,43,.22)); }
+
+  /* ---- CSS bolo / fatia ---- */
+  .cake {
+    --sponge: #f3d9bd; --sponge-2: #e6c19c; --frost: #fff4ea; --cherry: #e0556e;
+    position: relative; width: var(--cw, 130px); aspect-ratio: 130 / 150;
+    filter: drop-shadow(0 16px 22px rgba(66,52,43,.22));
+  }
+  .cake .plate {
+    position: absolute; left: -8%; right: -8%; bottom: 2%; height: 12%; border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff, #ecdcc9); box-shadow: 0 6px 12px rgba(66,52,43,.14);
+  }
+  .cake .body {
+    position: absolute; left: 8%; right: 8%; bottom: 7%; height: 56%; border-radius: 10px 10px 14px 14px;
+    background:
+      repeating-linear-gradient(180deg,
+        var(--sponge) 0 13px, #fff7ef 13px 18px, var(--sponge-2) 18px 31px, #fff7ef 31px 36px);
+    box-shadow: inset -10px 0 16px rgba(66,52,43,.12), inset 8px 0 14px rgba(255,255,255,.35);
+  }
+  .cake .frost {
+    position: absolute; left: 6%; right: 6%; bottom: 52%; height: 26%; border-radius: 14px 14px 6px 6px;
+    background: linear-gradient(180deg, #fffaf3, var(--frost)); box-shadow: inset 0 6px 10px rgba(255,255,255,.6);
+  }
+  .cake .frost::after {
+    content: ''; position: absolute; left: -1%; right: -1%; bottom: -11px; height: 16px;
+    background: radial-gradient(circle at 10px -3px, var(--frost) 9px, transparent 10px) repeat-x;
+    background-size: 22px 16px; filter: drop-shadow(0 3px 2px rgba(66,52,43,.1));
+  }
+  .cake .cherry {
+    position: absolute; left: 50%; bottom: 76%; width: 16%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 999px; background: radial-gradient(circle at 32% 30%, #ff8aa0, var(--cherry) 60%, #a8324a);
+    box-shadow: 0 4px 6px rgba(66,52,43,.25);
+  }
+  .cake .cherry::after {
+    content: ''; position: absolute; left: 60%; bottom: 92%; width: 2px; height: 42%;
+    background: #6f4a2a; transform: rotate(14deg); border-radius: 2px;
+  }
+  /* savory variant (quiche): golden crust, no frosting drip, no cherry */
+  .cake.savory .frost { border-radius: 999px 999px 8px 8px; background: linear-gradient(180deg, #f0c170, var(--frost)); }
+  .cake.savory .frost::after { display: none; }
+  /* solid variant (bolo de cenoura BR): massa laranja sólida + cobertura de chocolate, sem cereja */
+  .cake.solid .body { background: linear-gradient(180deg, color-mix(in oklab, var(--sponge) 90%, white 6%), var(--sponge) 55%, var(--sponge-2)); }
+  .cake.solid .frost { height: 32%; bottom: 49%; background: linear-gradient(180deg, color-mix(in oklab, var(--frost) 80%, white 16%), var(--frost)); }
+  .cake.solid .frost::after { background: radial-gradient(circle at 10px -3px, var(--frost) 10px, transparent 11px) repeat-x; background-size: 20px 18px; bottom: -13px; height: 18px; }
+
+  /* ---- bebidas ---- */
+  .drink { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 88px; }
+  .prod-img { height: 88px; max-width: 88px; width: auto; border-radius: 14px; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(66,52,43,.26)); }
+  .can { position: relative; width: 56px; height: 98px; filter: drop-shadow(0 12px 16px rgba(66,52,43,.3)); }
+  .can .b { position: absolute; inset: 6% 0; border-radius: 11px / 7px;
+    background: linear-gradient(90deg, #000 0%, #2c2c2c 16%, #6a6a6a 30%, #161616 52%, #000 72%, #000 100%); }
+  .can .rim { position: absolute; left: 8%; right: 8%; height: 6%; border-radius: 5px; background: linear-gradient(#edeef2, #a9a9b4); }
+  .can .rim.t { top: 3%; } .can .rim.btm { bottom: 3%; }
+  .can .band { position: absolute; left: 0; right: 0; top: 41%; height: 22%; background: linear-gradient(#e2122e, #af0c22); }
+  .can .band::after { content: 'Zero'; position: absolute; inset: 0; display: grid; place-items: center;
+    color: #fff; font: 700 9px Inter, sans-serif; letter-spacing: .4px; }
+  .bottle { position: relative; width: 48px; height: 116px; filter: drop-shadow(0 12px 16px rgba(66,52,43,.3)); }
+  .bottle .cap { position: absolute; top: 0; left: 34%; width: 32%; height: 8%; border-radius: 3px 3px 1px 1px; background: linear-gradient(#e2122e, #9c0b1f); }
+  .bottle .b { position: absolute; top: 8%; left: 0; right: 0; bottom: 0;
+    clip-path: polygon(38% 0, 62% 0, 62% 11%, 84% 24%, 84% 100%, 16% 100%, 16% 24%, 38% 11%);
+    background: linear-gradient(90deg, #000, #3a3a3a 30%, #121212 55%, #000); }
+  .bottle .label { position: absolute; left: 16%; right: 16%; bottom: 14%; height: 34%; background: #050505;
+    border-top: 2px solid #e2122e; border-bottom: 2px solid #e2122e; }
+  .bottle .label::after { content: 'Zero'; position: absolute; inset: 0; display: grid; place-items: center;
+    color: #e2122e; font: 700 8px Inter, sans-serif; }
+
+  .float { animation: float 5.5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-9px) } }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none } }
+  .tap { transition: transform .12s ease, box-shadow .2s ease; }
+  .tap:active { transform: scale(.97); }
+
+  .card { background: #fffdf9; border: 1px solid rgba(66,52,43,.08); box-shadow: 0 12px 28px -18px rgba(66,52,43,.5); }
+
+  /* cart bar entrance + add feedback */
+  #cartbar { transform: translateY(140%); opacity: 0; pointer-events: none;
+    transition: transform .42s cubic-bezier(.2,.9,.25,1), opacity .3s ease; }
+  #cartbar.show { transform: none; opacity: 1; pointer-events: auto; }
+  @keyframes barPop { 0% { transform: scale(1); } 38% { transform: scale(1.045); } 100% { transform: scale(1); } }
+  .bar-pop { animation: barPop .4s ease; }
+  @keyframes countPop { 0% { transform: scale(.4); } 55% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  .count-pop { animation: countPop .42s cubic-bezier(.2,.8,.2,1); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="ambient font-sans min-h-screen">
+
+<main class="relative z-10 mx-auto w-full max-w-[460px] min-h-screen px-5 pb-28 pt-7">
+
+  <!-- header -->
+  <header class="flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="logo block h-16 w-16">
+        <img src="assets/logo.png" alt="Elda Cakes — Confeitaria Artesanal" />
+      </span>
+      <div class="leading-tight">
+        <p class="font-display text-2xl font-700">Elda Cakes</p>
+        <p class="text-xs text-teal font-medium flex items-center gap-1 mt-0.5">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-teal"></span>
+          Encomendas abertas · feito com amor
+        </p>
+      </div>
+    </div>
+    <button class="tap card grid h-10 w-10 place-items-center rounded-full text-lg" aria-label="Buscar">🔎</button>
+  </header>
+
+  <!-- hero / banner -->
+  <div class="relative mt-6 overflow-hidden rounded-[30px] card p-6"
+       style="background: linear-gradient(155deg, #e9f6f3 0%, #fffdf9 55%);">
+    <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-tiffany/40 blur-2xl"></div>
+    <div class="relative flex items-center justify-between gap-3">
+      <div class="max-w-[58%]">
+        <p class="text-gold text-xs font-semibold tracking-[.18em] uppercase">Confeitaria artesanal</p>
+        <h1 class="font-display text-[34px] leading-[1] font-600 mt-2">Doces que<br><span class="italic text-rose">adoçam</span> o dia.</h1>
+        <p class="text-cocoa/65 text-sm mt-2.5">Feito fresquinho, sob encomenda. 🍰</p>
+      </div>
+      <div class="cake float shrink-0" style="--cw:108px; --sponge:#f6c9d2; --sponge-2:#eca8be; --frost:#fff1f4; --cherry:#e0556e">
+        <div class="cherry"></div><div class="frost"></div><div class="body"></div><div class="plate"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- cardápio (listing direto na tela inicial) -->
+  <div id="menu" class="mt-2"></div>
+
+  <!-- sticky cart bar -->
+  <div id="cartbar" class="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[460px] px-5 pb-5">
+    <button class="tap flex w-full items-center justify-between rounded-2xl bg-[#1e9bf0] px-5 py-4 font-semibold text-white
+                   shadow-[0_18px_42px_-10px_rgba(30,155,240,.8)]">
+      <span class="flex items-center gap-2">
+        <span id="cartcount" class="grid h-6 min-w-6 place-items-center rounded-full bg-white/20 px-1 text-sm">0</span>
+        Ver pedido
+      </span>
+      <span id="carttotal">R$ 0,00</span>
+    </button>
+  </div>
+</main>
+
+<script>
+  // 4 fatias + bolo de cenoura + quiche  (sabores das fatias = placeholder, é só renomear)
+  const itens = [
+    { nome: 'Fatia Chocolate Black',  desc: 'compota de maracujá',    preco: 1900, img: 'assets/fatia-chocolate-black.avif', glow: '#c2974a' },
+    { nome: 'Fatia Ninho c/ Brigadeiro', desc: 'morango e creme de avelã', preco: 1800, img: 'assets/fatia-ninho.avif', glow: '#e07a93' },
+    { nome: 'Fatia de Pistache',      desc: 'geleia de morango e ninho', preco: 1900, img: 'assets/fatia-pistache.avif', glow: '#9bae3b' },
+    { nome: 'Fatia Kinder Bueno',     desc: 'chocolate e avelã',      preco: 2000, img: 'assets/fatia-kinder.avif', glow: '#c2974a' },
+    { nome: 'Bolo Vulcão de Cenoura', desc: 'chocolatudo · quentinho do forno ❤️', preco: 4500, img: 'assets/bolo-vulcao-cenoura.avif', glow: '#c2974a' },
+    { nome: 'Quiche de Bacon',        desc: 'com queijo',             preco: 2800, img: 'assets/quiche-bacon.avif', glow: '#c2974a' },
+    { nome: 'Empadão de Frango',      desc: 'cremoso com Catupiry',   preco: 3200, img: 'assets/empadao-frango.avif', glow: '#c2974a' },
+    { nome: 'Coca-Cola Zero',         desc: 'lata 350ml',             preco: 600,  img: 'assets/coca-lata.png',    glow: '#e2122e' },
+    { nome: 'Coca-Cola Zero',         desc: 'garrafa 600ml',          preco: 900,  img: 'assets/coca-garrafa.png', glow: '#e2122e' },
+    { nome: 'Leve 2 Fatias',          desc: 'à sua escolha · mega desconto!', preco: 3200, promo: true, img: 'assets/oferta-duplas.avif', glow: '#e07a93' },
+  ];
+
+  const brl = c => 'R$ ' + (c/100).toFixed(2).replace('.', ',');
+  let count = 0, total = 0;
+
+  function makeCard(b, i) {
+    const el = document.createElement('button');
+    el.className = 'tap rise card relative overflow-hidden rounded-3xl p-3.5 text-left flex items-center gap-4';
+    el.style.animationDelay = (i * 45) + 'ms';
+    if (b.promo) {
+      el.className = 'tap rise card relative overflow-hidden rounded-3xl p-3.5 text-left flex items-center gap-4';
+      el.innerHTML = `
+        <img src="${b.img}" alt="${b.nome}" class="h-32 w-32 shrink-0 rounded-3xl object-cover shadow-sm" />
+        <div class="min-w-0">
+          <span class="inline-block rounded-full bg-rose px-2.5 py-0.5 text-[11px] font-bold text-shell">MEGA DESCONTO</span>
+          <p class="font-display text-lg font-700 leading-tight mt-1.5">${b.nome}</p>
+          <p class="text-cocoa/55 text-xs mt-0.5">${b.desc}</p>
+          <p class="font-display text-xl font-700 text-rose mt-1">${brl(b.preco)}</p>
+        </div>
+        <span class="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose text-shell text-xl font-bold leading-none">+</span>`;
+      el.addEventListener('click', () => add(b.preco));
+      return el;
+    }
+    const glow = b.glow || b.cherry || '#e0556e';
+    let visual;
+    if (b.img) {
+      visual = `<div class="drink"><img src="${b.img}" alt="${b.nome}" class="prod-img" /></div>`;
+    } else if (b.kind === 'can') {
+      visual = `<div class="drink"><div class="can"><div class="b"></div><div class="rim t"></div><div class="band"></div><div class="rim btm"></div></div></div>`;
+    } else if (b.kind === 'bottle') {
+      visual = `<div class="drink"><div class="bottle"><div class="cap"></div><div class="b"></div><div class="label"></div></div></div>`;
+    } else {
+      const cherry = (b.savory || b.solid) ? '' : '<div class="cherry"></div>';
+      visual = `<div class="cake ${b.savory ? 'savory' : ''} ${b.solid ? 'solid' : ''}" style="--cw:88px; --sponge:${b.sponge}; --sponge-2:${b.sponge2}; --frost:${b.frost}; --cherry:${b.cherry}">
+          ${cherry}<div class="frost"></div><div class="body"></div><div class="plate"></div>
+        </div>`;
+    }
+    const isDrink = catOf(b) === 'bebidas';
+    const thumb = b.img
+      ? `<div class="relative h-32 w-32 shrink-0 overflow-hidden rounded-3xl bg-white/70 shadow-sm"><img src="${b.img}" alt="${b.nome}" class="h-full w-full ${isDrink ? 'object-contain p-2' : 'object-cover'}" /></div>`
+      : `<div class="relative flex w-28 shrink-0 justify-center">${visual}</div>`;
+    el.innerHTML = `
+      <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl" style="background:${glow}22"></div>
+      ${thumb}
+      <div class="relative min-w-0 flex-1">
+        <p class="font-display text-[17px] font-600 leading-tight">${b.nome}</p>
+        <p class="text-cocoa/50 text-xs leading-snug mt-0.5">${b.desc}</p>
+        ${isDrink ? '<p class="text-teal text-xs font-semibold mt-0.5">❄️ Bebida gelada</p>' : ''}
+        <p class="font-display text-lg font-700 text-rose mt-1.5">${brl(b.preco)}</p>
+      </div>
+      <span class="relative ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose text-shell text-xl font-bold leading-none">+</span>`;
+    el.addEventListener('click', () => add(b.preco));
+    return el;
+  }
+
+  function catOf(b) {
+    if (b.promo) return 'ofertas';
+    const n = b.nome.toLowerCase();
+    if (n.includes('coca') || /lata|garrafa/.test(b.desc || '')) return 'bebidas';
+    if (n.includes('quiche') || n.includes('empad')) return 'salgados';
+    return 'fatias';
+  }
+
+  const secoes = [
+    ['fatias', 'Fatias'],
+    ['ofertas', 'Duplas de Ofertas! Bom & Barato'],
+    ['salgados', 'Salgados'],
+    ['bebidas', 'Bebidas'],
+  ];
+  const menu = document.getElementById('menu');
+  let idx = 0;
+  secoes.forEach(([cat, titulo]) => {
+    const lista = itens.filter(b => catOf(b) === cat);
+    if (!lista.length) return;
+    const h = document.createElement('h2');
+    h.className = 'font-display text-2xl font-600 mt-7';
+    h.textContent = titulo;
+    menu.appendChild(h);
+    const g = document.createElement('div');
+    g.className = 'mt-4 grid grid-cols-1 gap-3';
+    lista.forEach(b => g.appendChild(makeCard(b, idx++)));
+    menu.appendChild(g);
+  });
+
+  const cartbar = document.getElementById('cartbar');
+  const cartcount = document.getElementById('cartcount');
+  const cartbtn = cartbar.querySelector('button');
+
+  function add(preco) {
+    count++; total += preco;
+    cartcount.textContent = count;
+    document.getElementById('carttotal').textContent = brl(total);
+    cartbar.classList.add('show');
+    // re-trigger the pop animations
+    cartcount.classList.remove('count-pop'); void cartcount.offsetWidth; cartcount.classList.add('count-pop');
+    cartbtn.classList.remove('bar-pop'); void cartbtn.offsetWidth; cartbtn.classList.add('bar-pop');
+  }
+</script>
+</body>
+</html>
